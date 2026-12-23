@@ -42,7 +42,7 @@ function drawObstacle(o){
    ctx.save();ctx.fillStyle='#fff';ctx.font='1000 12px Nunito';ctx.textAlign='center';ctx.shadowColor='#063b67';ctx.shadowBlur=6;ctx.fillText('ПОДКАТ',W*.5,y-56);ctx.restore();
  }
 }
-const lenaImg=const lenaImg=new Image();lenaImg.src='assets/lena-board.svg';function drawPlayer(){
+const lenaImg=new Image();lenaImg.src='assets/lena-board.svg';function drawPlayer(){
  ctx.save();ctx.translate(player.x,player.y+Math.sin(t*.009)*2);
  const jumpScale=player.jump>0?1.06:1;
  ctx.rotate(player.tilt);
