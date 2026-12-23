@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100"><path d="M5 25H295" stroke="#183d6c" stroke-width="20" stroke-linecap="round"/><path d="M5 25H295" stroke="#ffcf52" stroke-width="8" stroke-dasharray="18 10"/><path d="M25 62l22-28 22 28M231 62l22-28 22 28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 73h120" stroke="#f45aa9" stroke-width="8" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120">
+<defs>
+ <linearGradient id="ramp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6ddfff"/><stop offset="1" stop-color="#1678d1"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ffdf68"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="160" cy="106" rx="128" ry="8" fill="#033f68" opacity=".28" filter="url(#shadow)"/>
+<path d="M17 86L48 18H272L303 86Z" fill="#0b4d92" opacity=".4"/>
+<path d="M22 80L53 12H267L298 80Z" fill="url(#ramp)" stroke="url(#edge)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M70 58l30-25 30 25M122 58l30-25 30 25M174 58l30-25 30 25" fill="none" stroke="#ffe46b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 85h244" stroke="#fff" stroke-width="5" opacity=".9"/>
+<path d="M9 99h48M263 99h48" stroke="#f55aa9" stroke-width="8" stroke-linecap="round"/>
+</svg>
