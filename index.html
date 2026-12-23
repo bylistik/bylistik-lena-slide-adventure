@@ -48,7 +48,7 @@ const lenaImg=new Image();lenaImg.src='assets/lena-board.svg';function drawPlaye
  ctx.rotate(player.tilt);
  ctx.scale(jumpScale,player.slide>0?.88:1);
  ctx.fillStyle='#03455a35';ctx.beginPath();ctx.ellipse(0,104,72,13,0,0,Math.PI*2);ctx.fill();
- if(lenaImg.complete&&lenaImg.naturalWidth)ctx.drawImage(lenaImg,-105,-150,210,292);
+ if(lenaImg.complete&&lenaImg.naturalWidth)ctx.drawImage(lenaImg,-100,-150,200,300);
  else {rounded(-38,-60,76,120,28,'#865947')}
  if(player.jump>0){for(let i=0;i<6;i++){ctx.strokeStyle='rgba(255,255,255,'+(.6-i*.08)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,75+i*9,t*.003+i,t*.003+i+1.3);ctx.stroke()}}
  ctx.restore()
