@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 800">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#55bdf2"/><stop offset=".48" stop-color="#b5f4f4"/><stop offset="1" stop-color="#fff0d3"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#35d8f3"/><stop offset=".45" stop-color="#078fca"/><stop offset="1" stop-color="#075eaa"/></linearGradient>
+ <linearGradient id="rail" x2="1" y2="1"><stop stop-color="#ff70c9"/><stop offset=".48" stop-color="#a44ee9"/><stop offset="1" stop-color="#ffcf66"/></linearGradient>
+ <linearGradient id="rock" x2=".8" y2="1"><stop stop-color="#e6bb83"/><stop offset="1" stop-color="#9b694b"/></linearGradient>
+ <linearGradient id="slide" x2="0" y2="1"><stop stop-color="#ff79c7"/><stop offset=".5" stop-color="#a64ee8"/><stop offset="1" stop-color="#168ed0"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter>
+ <pattern id="ripples" width="70" height="44" patternUnits="userSpaceOnUse"><path d="M4 13q13-9 27 0t27 0M-12 34q13-9 27 0t27 0" fill="none" stroke="#d7ffff" stroke-opacity=".38" stroke-width="2"/></pattern>
+</defs>
+<rect width="450" height="800" fill="url(#sky)"/>
+<circle cx="345" cy="96" r="52" fill="#fff5c4" opacity=".8"/>
+<g fill="#fff" opacity=".7"><ellipse cx="70" cy="102" rx="70" ry="22"/><ellipse cx="104" cy="89" rx="36" ry="28"/><ellipse cx="385" cy="188" rx="68" ry="20"/></g>
+<!-- distant tropical park -->
+<path d="M0 280Q55 180 130 245T260 226T450 250V520H0Z" fill="#5bbd91"/>
+<path d="M0 360Q62 270 120 315T250 300T450 330V590H0Z" fill="#279c78"/>
+<!-- cliffs -->
+<path d="M0 320l40-56 34 22 42-62 48 53 24 110-24 174H0Z" fill="url(#rock)"/>
+<path d="M450 305l-44-64-35 31-43-56-50 52-22 150 28 174h166Z" fill="url(#rock)"/>
+<g fill="#ff75b9"><circle cx="22" cy="300" r="8"/><circle cx="76" cy="252" r="7"/><circle cx="414" cy="294" r="9"/><circle cx="369" cy="255" r="7"/></g>
+<!-- waterfalls -->
+<path d="M35 345q20 25 11 140t20 110q-3-105 8-160t-9-90Z" fill="#d8ffff" opacity=".8"/>
+<path d="M380 333q-15 35-8 120t-25 128q8-100 0-160t17-88Z" fill="#e2ffff" opacity=".82"/>
+<!-- ferris wheel -->
+<g transform="translate(354 232)" fill="none" stroke="#ec70bd" stroke-width="4"><circle r="58"/><circle r="7" fill="#ffdf73"/><path d="M0-58V58M-58 0H58M-41-41L41 41M41-41L-41 41"/></g>
+<!-- tower -->
+<g transform="translate(170 120)">
+ <path d="M-65 150L-52 5H52l13 145Z" fill="#93613c" stroke="#633f2c" stroke-width="7"/>
+ <path d="M-76 25H76L58-12H-58Z" fill="#ffbd72" stroke="#74462d" stroke-width="7"/>
+ <path d="M-86-10Q0-72 86-10L72 4H-72Z" fill="#a96c42" stroke="#74462d" stroke-width="7"/>
+ <path d="M-52 44H52M-57 83H57M-61 120H61" stroke="#f4d09a" stroke-width="7"/>
+ <path d="M-50 8L50 144M50 8L-50 144" stroke="#6b442d" stroke-width="6"/>
+ <path d="M-15 36H15V92H-15Z" fill="#6ed9e7" stroke="#f8d59b" stroke-width="5"/>
+ <path d="M-38 62H38" stroke="#f4d09a" stroke-width="4"/>
+ <path d="M-20 142V166M20 142V166" stroke="#70472f" stroke-width="9"/>
+ <path d="M-75 18Q0 0 75 18" fill="none" stroke="#ffdf73" stroke-width="5"/>
+ <path d="M0 42l13 13-13 13-13-13Z" fill="#ff6fc5"/>
+</g>
+<!-- twisting tube slides -->
+<path d="M-20 275C75 230 180 292 122 345S-5 390 20 438s138 18 153 68" fill="none" stroke="#245fbd" stroke-width="38" stroke-linecap="round"/>
+<path d="M-20 264C75 219 180 281 122 334S-5 379 20 427s138 18 153 68" fill="none" stroke="url(#slide)" stroke-width="29" stroke-linecap="round"/>
+<path d="M470 295C375 245 274 293 329 350s126 37 108 87-115 30-130 76" fill="none" stroke="#225cae" stroke-width="38" stroke-linecap="round"/>
+<path d="M470 284C375 234 274 282 329 339s126 37 108 87-115 30-130 76" fill="none" stroke="url(#slide)" stroke-width="29" stroke-linecap="round"/>
+<!-- slide supports -->
+<g stroke="#875b3d" stroke-width="8"><path d="M55 350v155M105 350v130M345 345v160M395 350v150"/></g>
+<!-- main chute shadow -->
+<path d="M85 305Q225 245 365 305L450 800H0Z" fill="#164a80" opacity=".35" filter="url(#shadow)"/>
+<!-- main water slide -->
+<path d="M160 300Q225 275 290 300L450 800H0Z" fill="url(#rail)"/>
+<path d="M174 311Q225 292 276 311L415 800H35Z" fill="url(#water)"/>
+<path d="M174 311Q225 292 276 311L415 800H35Z" fill="url(#ripples)"/>
+<path d="M160 300Q225 275 290 300L450 800" fill="none" stroke="#fff1ff" stroke-width="9" opacity=".9"/>
+<path d="M160 300Q225 275 290 300L0 800" fill="none" stroke="#fff1ff" stroke-width="9" opacity=".9"/>
+<path d="M180 321Q225 307 270 321L398 800M170 310Q225 294 280 310L430 800" fill="none" stroke="#ffcf67" stroke-width="5" opacity=".8"/>
+<!-- water sparkle -->
+<g fill="#fff"><path d="M70 560l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z" opacity=".8"/><path d="M355 650l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" opacity=".8"/><circle cx="120" cy="710" r="3"/><circle cx="300" cy="510" r="3"/><circle cx="230" cy="390" r="3"/></g>
+<!-- palms -->
+<g fill="#17875f"><path d="M15 250Q-10 190 6 160q-4 45 22 60Q5 160 30 145q-11 38 8 68Q30 155 55 145q-14 40-3 70Q55 180 80 175q-25 32-19 60Z"/><path d="M435 250q25-60 9-90 4 45-22 60 23-60-2-75 11 38-8 68 8-58-17-68 14 40 3 70-3-35-28-40 25 32 19 60Z"/></g>
+<g fill="#8bdc7a"><path d="M4 190q-25-28-22-56 20 23 22 56M30 180q-5-42 14-57 3 31-14 57M430 184q25-28 22-56-20 23-22 56M404 180q5-42-14-57-3 31 14 57"/></g>
+</svg>
