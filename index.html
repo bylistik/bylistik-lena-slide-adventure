@@ -13,7 +13,7 @@
 (()=>{'use strict';const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);let W=450,H=800,dpr=1,mode='menu',last=0,t=0,distance=0,coins=0,bank=Number(localStorage.getItem('lenaBank')||0),best=Number(localStorage.getItem('lenaBest')||0),speed=330,player={x:225,y:570,vy:0,jump:0,slide:0,tilt:0},obstacles=[],pickups=[],particles=[],spawn=0,pickSpawn=0;
 function resize(){let r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(canvas);resize();const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-const bgImg=new Image();bgImg.src='assets/waterpark.svg';
+const bgImg=new Image();bgImg.src='assets/waterpark.webp';
 const coinImg=new Image();coinImg.src='assets/crown-coin.svg';
 const barrierImg=new Image();barrierImg.src='assets/obstacle-barrier.svg';
 const gapImg=new Image();gapImg.src='assets/obstacle-gap.svg';
