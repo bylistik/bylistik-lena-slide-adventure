@@ -3,7 +3,11 @@
 A mobile-first browser runner set in a colorful tropical waterpark.
 
 ## Visual assets
-- `assets/lena-board.svg` — custom illustrated Lena surfing on a pink board.
+- `assets/lena-board.webp` — Lena riding the pink SUP board (transparent character cutout from the asset pack).
+- `assets/waterpark-background.webp` — HD vertical tropical waterpark scene.
+- `assets/crown-coin.png` — gold crown coin collectible.
+- `assets/obstacle-barrier.png` — striped slide-under obstacle.
+- `assets/obstacle-jump-ramp.png` and `assets/gap-edge-markers.png` — jump ramp and track-edge markers.
 - `assets/waterpark.svg` — full-height tropical waterpark and water-slide scene.
 - `assets/crown-coin.svg` — collectible coin.
 - `assets/obstacle-barrier.svg` — slide-under barrier.
