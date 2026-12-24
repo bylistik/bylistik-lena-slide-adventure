@@ -14,13 +14,14 @@
 function resize(){let r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(canvas);resize();const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
 const bgImg=new Image();bgImg.src='assets/waterpark-background.webp';
-const coinImg=new Image();coinImg.src='assets/crown-coin.svg';
-const barrierImg=new Image();barrierImg.src='assets/obstacle-barrier.svg';
-const gapImg=new Image();gapImg.src='assets/obstacle-gap.svg';
+const coinImg=new Image();coinImg.src='assets/crown-coin.png';
+const barrierImg=new Image();barrierImg.src='assets/obstacle-barrier.png';
+const gapImg=new Image();gapImg.src='assets/obstacle-jump-ramp.png';
+const gapMarkersImg=new Image();gapMarkersImg.src='assets/gap-edge-markers.png';
 function trackProgress(y){return clamp((y-H*.22)/(H*.72-H*.22),0,1)}
 function trackBounds(y){const p=trackProgress(y),half=W*.5*Math.pow(p,.84);return {left:W*.5-half,right:W*.5+half,p}}
 function background(){
- if(bgImg.complete&&bgImg.naturalWidth)ctx.drawImage(bgImg,0,0,W,H);
+ if(bgImg.complete&&bgImg.naturalWidth){const sc=Math.max(W/bgImg.naturalWidth,H/bgImg.naturalHeight),dw=bgImg.naturalWidth*sc,dh=bgImg.naturalHeight*sc;ctx.drawImage(bgImg,(W-dw)/2,(H-dh)/2,dw,dh);}
  else {let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#72d5f1');g.addColorStop(1,'#087ab7');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  // Scenery stays still while highlights and foam flow down the water lane.
  ctx.save();const top=H*.22,base=H+20;
@@ -43,19 +44,20 @@ function drawCoin(x,y){
 }
 function drawObstacle(o){
  const y=o.y,p=trackProgress(y),scale=.22+.78*p,bounds=trackBounds(y),center=(bounds.left+bounds.right)/2;
- ctx.save();ctx.fillStyle='#003d6850';ctx.beginPath();ctx.ellipse(center,y+10*scale,Math.max(14,(bounds.right-bounds.left)*.29),8*scale,0,0,Math.PI*2);ctx.fill();
+ ctx.save();
+ // Soft contact shadow anchors the obstacle to the water lane.
+ ctx.fillStyle='#003d6850';ctx.beginPath();ctx.ellipse(center,y+10*scale,Math.max(14,(bounds.right-bounds.left)*.29),8*scale,0,0,Math.PI*2);ctx.fill();
  if(o.type==='gap'){
-  const w=194*scale,h=76*scale;
-  ctx.beginPath();ctx.moveTo(center-w*.48,y+h*.28);ctx.lineTo(center-w*.34,y-h*.42);ctx.lineTo(center+w*.34,y-h*.42);ctx.lineTo(center+w*.48,y+h*.28);ctx.closePath();
-  const ramp=ctx.createLinearGradient(0,y-h*.42,0,y+h*.28);ramp.addColorStop(0,'#fff0a1');ramp.addColorStop(.25,'#4fc5ed');ramp.addColorStop(1,'#146bb4');
-  ctx.fillStyle=ramp;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1.5,4*scale);ctx.stroke();
-  if(gapImg.complete&&gapImg.naturalWidth)ctx.drawImage(gapImg,center-w*.5,y-h*.56,w,h*.88);
-  if(p>.48){ctx.fillStyle='#fff';ctx.font='1000 '+Math.max(7,12*scale)+'px Nunito';ctx.textAlign='center';ctx.shadowColor='#063b67';ctx.shadowBlur=6;ctx.fillText('ПРЫЖОК',center,y-h*.65)}
+  const w=176*scale,h=124*scale;
+  if(gapMarkersImg.complete&&gapMarkersImg.naturalWidth)ctx.drawImage(gapMarkersImg,center-w*.72,y+h*.08,w*1.44,h*.48);
+  if(gapImg.complete&&gapImg.naturalWidth)ctx.drawImage(gapImg,center-w/2,y-h*.52,w,h);
+  else rounded(center-w/2,y-h*.35,w,h*.7,12*scale,'#2d8be8','#fff');
+  if(p>.42){ctx.fillStyle='#fff';ctx.font='1000 '+Math.max(7,12*scale)+'px Nunito';ctx.textAlign='center';ctx.shadowColor='#063b67';ctx.shadowBlur=6;ctx.fillText('ПРЫЖОК',center,y-h*.68)}
  }else{
-  const w=224*scale,h=98*scale;
-  if(barrierImg.complete&&barrierImg.naturalWidth)ctx.drawImage(barrierImg,center-w/2,y-h/2,w,h);
+  const w=196*scale,h=196*scale;
+  if(barrierImg.complete&&barrierImg.naturalWidth)ctx.drawImage(barrierImg,center-w/2,y-h*.54,w,h);
   else rounded(center-w/2,y-h*.18,w,h*.36,8*scale,'#ff73bc','#fff');
-  if(p>.48){ctx.fillStyle='#fff';ctx.font='1000 '+Math.max(7,12*scale)+'px Nunito';ctx.textAlign='center';ctx.shadowColor='#063b67';ctx.shadowBlur=6;ctx.fillText('ПОДКАТ',center,y-h*.68)}
+  if(p>.42){ctx.fillStyle='#fff';ctx.font='1000 '+Math.max(7,12*scale)+'px Nunito';ctx.textAlign='center';ctx.shadowColor='#063b67';ctx.shadowBlur=6;ctx.fillText('ПОДКАТ',center,y-h*.68)}
  }
  ctx.restore();
 }
