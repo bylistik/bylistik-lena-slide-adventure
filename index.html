@@ -13,7 +13,7 @@
 (()=>{'use strict';const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);let W=450,H=800,dpr=1,mode='menu',last=0,t=0,distance=0,coins=0,bank=Number(localStorage.getItem('lenaBank')||0),best=Number(localStorage.getItem('lenaBest')||0),speed=330,player={x:225,y:570,vy:0,jump:0,slide:0,tilt:0},obstacles=[],pickups=[],particles=[],spawn=0,pickSpawn=0;
 function resize(){let r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(canvas);resize();const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-const bgImg=new Image();bgImg.src='assets/waterpark.webp';
+const bgImg=new Image();bgImg.src='assets/waterpark-background.webp';
 const coinImg=new Image();coinImg.src='assets/crown-coin.svg';
 const barrierImg=new Image();barrierImg.src='assets/obstacle-barrier.svg';
 const gapImg=new Image();gapImg.src='assets/obstacle-gap.svg';
@@ -59,22 +59,13 @@ function drawObstacle(o){
  }
  ctx.restore();
 }
-const lenaImg=new Image();lenaImg.src='assets/lena.webp';
+const lenaImg=new Image();lenaImg.src='assets/lena-board.webp';
 function drawPlayer(){
  ctx.save();
  ctx.translate(player.x,player.y+Math.sin(t*.009)*2);
  ctx.rotate(player.tilt);
  ctx.scale(player.jump>0?1.06:1,player.slide>0?.88:1);
- // SUP board with a glossy pink deck
- ctx.save();ctx.translate(0,82);
- ctx.fillStyle='#003b5c35';ctx.beginPath();ctx.ellipse(0,27,100,16,0,0,Math.PI*2);ctx.fill();
- ctx.beginPath();ctx.moveTo(-92,-12);ctx.quadraticCurveTo(-111,1,-91,20);ctx.quadraticCurveTo(0,57,91,20);ctx.quadraticCurveTo(111,1,92,-12);ctx.quadraticCurveTo(0,-38,-92,-12);ctx.closePath();
- let board=ctx.createLinearGradient(-90,-20,90,35);board.addColorStop(0,'#fff2fb');board.addColorStop(.38,'#ffb4dc');board.addColorStop(.72,'#f05ca9');board.addColorStop(1,'#a93e9e');
- ctx.fillStyle=board;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();
- ctx.strokeStyle='#ffffffc9';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-72,-8);ctx.quadraticCurveTo(0,-26,72,-8);ctx.stroke();
- ctx.strokeStyle='#c13f91';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-50,15);ctx.quadraticCurveTo(0,31,50,15);ctx.stroke();
- ctx.restore();
- if(lenaImg.complete&&lenaImg.naturalWidth)ctx.drawImage(lenaImg,-100,-150,200,300);
+ if(lenaImg.complete&&lenaImg.naturalWidth)ctx.drawImage(lenaImg,-96,-166,192,332);
  else rounded(-38,-60,76,120,28,'#865947');
  if(player.jump>0){for(let i=0;i<6;i++){ctx.strokeStyle='rgba(255,255,255,'+(.6-i*.08)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,75+i*9,t*.003+i,t*.003+i+1.3);ctx.stroke()}}
  ctx.restore()
